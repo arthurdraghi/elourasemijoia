@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Loja de Semijoias</title>
+<!-- Google Fonts para uma fonte elegante -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Raleway&display=swap" rel="stylesheet" />
+<style>
+  /* Reset básico */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  /* Corpo do site */
+body {
+  font-family: 'Raleway', sans-serif;
+  background-color: #f5f1e7;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Cabeçalho */
+header {
+  background-color: #8b6d5c; /* tom rústico */
+  padding: 20px;
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  color: #fff;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+header h1 {
+  font-size: 2.5em;
+  margin-bottom: 10px;
+}
+
+nav a {
+  color: #fff;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: 600;
+  font-family: 'Raleway', sans-serif;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #ffd700; /* dourado para destaque */
+}
+
+/* Seção de produtos */
+section {
+  padding: 50px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+h2 {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 2em;
+  margin-bottom: 30px;
+  color: #4b3b2a;
+}
+
+/* Grid de produtos */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+/* Cartão de produto */
+.product-card {
+  background-color: #fff;
+  border: 2px solid #e0c097;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+/* Imagem do produto */
+.product-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+/* Detalhes do produto */
+.product-details {
+  padding: 15px;
+  text-align: center;
+}
+
+.product-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2em;
+  margin-bottom: 10px;
+  color: #4b3b2a;
+}
+
+.product-price {
+  font-size: 1.1em;
+  color: #b5651d;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+/* Botão de compra */
+.btn {
+  background-color: #8b6d5c;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-family: 'Raleway', sans-serif;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+.btn:hover {
+  background-color: #a17d63;
+}
+
+/* Rodapé */
+footer {
+  background-color: #8b6d5c;
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+}
+
+footer p {
+  margin-bottom: 10px;
+}
+
+.social-icons a {
+  margin: 0 10px;
+  color: #fff;
+  font-size: 1.5em;
+  transition: color 0.3s;
+  text-decoration: none;
+}
+
+.social-icons a:hover {
+  color: #ffd700;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Eloura Semijoias </h1>
+  <nav>
+    <a href="#produtos">Produtos</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<!-- Seção de produtos -->
+<section id="produtos">
+  <h2>Nossos Produtos</h2>
+  <div class="product-grid">
+    <!-- Produto 1 -->
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1607049696392-1e6d7c6d0eab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Brinco Dourado" class="product-image" />
+      <div class="product-details">
+        <h3 class="product-name">Brinco Dourado</h3>
+        <p class="product-price">R$ 120,00</p>
+        <button class="btn" onclick="adicionarAoCarrinho('Brinco Dourado', 120)">Comprar</button>
+      </div>
+    </div>
+    <!-- Produto 2 -->
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1618463867861-4b8f0581d076?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Colar de Prata" class="product-image" />
+      <div class="product-details">
+        <h3 class="product-name">Colar de Prata</h3>
+        <p class="product-price">R$ 150,00</p>
+        <button class="btn" onclick="adicionarAoCarrinho('Colar de Prata', 150)">Comprar</button>
+      </div>
+    </div>
+    <!-- Produto 3 -->
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1616198427724-c8f6b8e4d4e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Pulseira de Couro" class="product-image" />
+      <div class="product-details">
+        <h3 class="product-name">Pulseira de Couro</h3>
+        <p class="product-price">R$ 90,00</p>
+        <button class="btn" onclick="adicionarAoCarrinho('Pulseira de Couro', 90)">Comprar</button>
+      </div>
+    </div>
+    <!-- Adicione mais produtos conforme desejar -->
+  </div>
+</section>
+
+<!-- Sobre -->
+<section id="sobre">
+  <h2>Sobre Nós</h2>
+  <p style="max-width:800px; margin:auto; text-align:center; font-size:1.1em; line-height:1.5;">
+    Nossa loja oferece semijoias artesanais de alta qualidade, combinando elegância e rusticidade para valorizar sua beleza natural. Cada peça é feita com carinho e atenção aos detalhes, trazendo peças únicas para você.
+  </p>
+</section>
+
+<!-- Contato -->
+<section id="contato">
+  <h2>Contato</h2>
+  <p style="text-align:center; font-size:1.1em;">
+    Entre em contato conosco pelo telefone ou redes sociais:
+  </p>
+  <p style="text-align:center;">
+    Telefone: (19) 97150-7163 <br/>
+    Email: lucianedraghi@gmail.com<br/>
+  </p>
+  <div class="social-icons" style="text-align:center; margin-top:10px;">
+    <a href="#" title="Instagram"><svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.17.055 1.964.24 2.415.404a4.92 4.92 0 011.757 1.007 4.92 4.92 0 011.007 1.757c.164.45.349 1.245.404 2.415.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.055 1.17-.24 1.964-.404 2.415a4.92 4.92 0 01-1.007 1.757 4.92 4.92 0 01-1.757 1.007c-.45.164-1.245.349-2.415.404-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.17-.055-1.964-.24-2.415-.404a4.92 4.92 0 01-1.757-1.007 4.92 4.92 0 01-1.007-1.757c-.164-.45-.349-1.245-.404-2.415C2.175 15.747 2.163 15.367 2.163 12s.012-3.584.07-4.85c.055-1.17.24-1.964.404-2.415a4.92 4.92 0 011.007-1.757 4.92 4.92 0 011.757-1.007c.45-.164 1.245-.349 2.415-.404C8.416 2.175 8.796 2.163 12 2.163zm0-2.163C8.736 0 8.332.012 7.052.07 5.776.128 4.836.338 4.084.66A6.693 6.693 0 001.34 2.84 6.693 6.693 0 00.66 4.084c-.322.752-.532 1.692-.59 2.968C.012 8.332 0 8.736 0 12s.012 3.668.07 4.948c.058 1.276.268 2.216.59 2.968a6.693 6.693 0 001.68 1.744 6.693 6.693 0 001.744 1.68c.752.322 1.692.532 2.968.59 1.28.058 1.684.07 4.948.07s3.668-.012 4.948-.07c1.276-.058 2.216-.268 2.968-.59a6.693 6.693 0 001.744-1.68 6.693 6.693 0 001.68-1.744c.322-.752.532-1.692.59-2.968.058-1.28.07-1.684.07-4.948s-.012-3.668-.07-4.948c-.058-1.276-.268-2.216-.59-2.968a6.693 6.693 0 00-1.68-1.744 6.693 6.693 0 00-1.744-1.68c-.752-.322-1.692-.532-2.968-.59C15.668.012 15.264 0 12 0z"/><path d="M12 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zm0 10.162a4 4 0 110-8 4 4 0 010 8z"/><circle cx="18.406" cy="5.594" r="1.44"/></svg></a>
+    <a href="#" title="Facebook"><svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35C.603 0 0 .603 0 1.351v21.297C0 23.397.603 24 1.325 24H12.81v-9.294H9.692V11.41h3.118V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.464.099 2.794.143v3.24l-1.918.001c-1.504 0-1.795.716-1.795 1.764v2.312h3.588l-.467 3.296h-3.121V24h6.116c.722 0 1.324-.603 1.324-1.344V1.351C24 .603 23.397 0 22.675 0z"/></svg></a>
+  </div>
+</section>
+
+<!-- JavaScript para carrinho -->
+<script>
+  const carrinho = [];
+
+  function adicionarAoCarrinho(nome, preco) {
+    carrinho.push({nome, preco});
+    alert(`Produto "${nome}" adicionado ao carrinho!`);
+    console.log(carrinho);
+  }
+</script>
+
+<!-- Rodapé -->
+<footer>
+  <p>&copy; 2024 Eloura Semijoias. Todos os direitos reservados.</p>
+</footer>
+
+</body>
+</html>
